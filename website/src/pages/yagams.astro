@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CeremonyCard from '../components/CeremonyCard.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Arrow from '../components/Arrow.astro';
+import { pujas, whatsapp, yagams } from '../data/site';
+---
+<Base
+  title="Homams, Yagams & Graha Shanti | Sri Bhramari Veda Puja Services"
+  description="Navagraha Shanti, Sudarshana, Chandi and Rudra yagams performed by a team of purohits, all over India. Ask for a personalised quote."
+>
+  <section class="yagams">
+    <PageIntro eyebrow="Yagams & Shanti" title="Special homams and Graha Shanti">
+      Elaborate yagams are performed by a team of purohits. Ask for a personalised quote based on the scale of the homam.
+    </PageIntro>
+    <div class="cards">{yagams.map((item) => <CeremonyCard item={item} heading="h2" eager />)}</div>
+    <p class="actions">
+      <a class="btn btn-dark" href={whatsapp('a homam or yagam')} target="_blank" rel="noopener">Ask for a quote <Arrow /></a>
+      <a class="btn btn-line" href="/pujas/">See all {pujas.length} pujas <Arrow /></a>
+    </p>
+  </section>
+  <ContactBanner />
+</Base>
+<style>
+  .yagams { padding-block: 59px; }
+  .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  @media (max-width: 1150px) { .cards { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 700px) {
+    .yagams { padding-block: 40px; }
+    .cards { grid-template-columns: 1fr; }
+    .actions .btn { width: 100%; }
+  }
+</style>

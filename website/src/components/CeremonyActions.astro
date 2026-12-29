@@ -1,0 +1,18 @@
+---
+import { business, whatsapp, type Ceremony } from '../data/site';
+import Arrow from './Arrow.astro';
+interface Props { item: Ceremony }
+const { item } = Astro.props;
+---
+<p>
+  <a href={`/book/?puja=${item.slug}`} aria-label={`Book ${item.name}`}>Book</a>
+  <a href={business.tel} aria-label={`Call about ${item.name}`}>Call</a>
+  <a href={whatsapp(item.name)} target="_blank" rel="noopener" aria-label={`WhatsApp about ${item.name}`}>WhatsApp <Arrow /></a>
+</p>
+<style>
+  p { display: flex; gap: 7px; margin: auto 0 0 -10px; }
+  a { padding: 7px 10px; font-size: 12px; line-height: 17px; font-weight: 600; color: var(--brown-mid); border-radius: 2px; }
+  a:hover { background: var(--cream); }
+  @media (max-width: 700px) { a { padding: 13px 10px; font-size: 14px; } }
+  @media (max-width: 360px) { p { gap: 0; margin-left: -8px; } a { padding-inline: 8px; } }
+</style>

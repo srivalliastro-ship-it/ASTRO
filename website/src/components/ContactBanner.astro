@@ -1,0 +1,22 @@
+---
+import { business, whatsapp } from '../data/site';
+import Arrow from './Arrow.astro';
+---
+<section class="contact">
+  <div>
+    <p class="eyebrow">Traditional Vedic rituals &nbsp;/&nbsp; Serving all over India</p>
+    <h2>Ready to plan your ceremony?</h2>
+    <p>Not sure which puja is right for you? Ask us about the ritual, muhurtham and arrangements.</p>
+    <p class="actions">
+      <a class="btn btn-cream" href={business.tel}>Call {business.phone}</a>
+      <a class="btn btn-ghost" href={whatsapp()} target="_blank" rel="noopener">Chat on WhatsApp <Arrow /></a>
+    </p>
+  </div>
+</section>
+<style>
+  .contact { padding-block: 22px; }
+  .contact div { display: grid; justify-items: center; gap: 12px; padding: 36px 32px; text-align: center; background: #38281f; border-radius: 4px; }
+  .contact p { color: #f5e1cc; }
+  h2 { color: #fff6e9; font-size: clamp(36px, 4.6vw, 57px); line-height: 1.04; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 4px; }
+</style>

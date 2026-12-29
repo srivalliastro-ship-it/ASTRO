@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import ServicePanel from '../components/ServicePanel.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Arrow from '../components/Arrow.astro';
+import { services, whatsapp } from '../data/site';
+---
+<Base
+  title="Vedic Services for Homes & Offices | Sri Bhramari Veda Puja Services"
+  description="Gruhapravesham, Upanayanam, wedding rituals, Pitru Karyas, daily office pujas, astrology and muhurtham consultations by experienced purohits, all over India."
+>
+  <section class="services">
+    <PageIntro eyebrow="Service directory" title="More ways to honour tradition">
+      Vedic services for homes, families, businesses and special occasions. Choose a service to ask about it on WhatsApp.
+    </PageIntro>
+    <ol>
+      {services.map((name, i) => (
+        <li>
+          <a href={whatsapp(name)} target="_blank" rel="noopener">
+            <span class="eyebrow" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="name">{name}</span>
+            <Arrow />
+          </a>
+        </li>
+      ))}
+    </ol>
+    <div class="panels">
+      <ServicePanel id="office" eyebrow="For companies & offices" title="Daily puja for MNC and non-MNC companies" enquiry="daily pujas at our office">
+        Regular daily pujas at your office or business premises, performed on schedule by experienced purohits.
+      </ServicePanel>
+      <ServicePanel id="astrology" eyebrow="Srivalli Astrology" title="Astrology & muhurtham" enquiry="an astrology and muhurtham consultation">
+        Consultation for an auspicious date and time. Astrology and muhurtham guidance are available for every occasion.
+      </ServicePanel>
+    </div>
+  </section>
+  <ContactBanner />
+</Base>
+<style>
+  .services { padding-block: 46px; background: #eee8de; }
+  ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin: 0; padding: 0; list-style: none; }
+  li a { position: relative; display: grid; align-content: start; gap: 9px; height: 100%; min-height: 93px; padding: 12px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; transition: border-color .15s; }
+  li a:hover { border-color: var(--brown-mid); }
+  .name { font-size: 14px; line-height: 21px; font-weight: 600; }
+  li :global(.arrow) { position: absolute; top: 15px; right: 13px; width: 10px; height: 10px; color: var(--brown-mid); }
+  .panels { display: grid; gap: 12px; margin-top: 21px; }
+  @media (max-width: 1100px) { ol { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 480px) {
+    ol { grid-template-columns: 1fr; }
+    li a { grid-template-columns: 24px 1fr; align-items: baseline; min-height: 0; padding: 14px 12px; }
+    .name { padding-right: 20px; font-size: 15px; }
+    li :global(.arrow) { top: calc(50% - 5px); }
+  }
+</style>

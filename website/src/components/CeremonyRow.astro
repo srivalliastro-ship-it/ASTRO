@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import type { Ceremony } from '../data/site';
+import CeremonyActions from './CeremonyActions.astro';
+interface Props { item: Ceremony }
+const { item } = Astro.props;
+---
+<article id={item.slug}>
+  <Image src={item.photo} alt="" widths={[210, 420]} sizes="105px" />
+  <div>
+    <p class="eyebrow">{item.price}</p>
+    <h2>{item.name}</h2>
+    <p class="text">{item.text}</p>
+    <CeremonyActions item={item} />
+  </div>
+</article>
+<style>
+  article { display: flex; align-items: center; gap: 15px; padding-block: 10px; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+  img { flex: none; width: 105px; height: 94px; object-fit: cover; border-radius: 2px; }
+  div { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 7px; }
+  h2 { font-size: 25px; line-height: 27px; }
+  .text { font-size: 13px; line-height: 18px; }
+  @media (max-width: 700px) {
+    article { align-items: flex-start; padding-block: 18px 8px; }
+    img { width: 88px; }
+    .text { font-size: 15px; line-height: 22px; }
+  }
+</style>

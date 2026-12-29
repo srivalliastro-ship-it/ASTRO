@@ -1,196 +1,72 @@
-import ganapathi from '../assets/ganapathi-puja.jpg'
-import satyanarayana from '../assets/satyanarayana-vratam.jpg'
-import marriage from '../assets/marriage.jpg'
-import houseCeremony from '../assets/house-ceremony.jpg'
-import officeOpening from '../assets/office-opening.jpg'
-import namakaranam from '../assets/namakaranam.jpg'
-import narayanaBali from '../assets/narayana-bali.jpg'
-import pitruShanti from '../assets/pitru-shanti.jpg'
-import sarpaDosha from '../assets/sarpa-dosha.jpg'
-import kujaDosha from '../assets/kuja-dosha.jpg'
-import navagrahaShanti from '../assets/navagraha-shanti.jpg'
-import sudarshanaYagam from '../assets/sudarshana-yagam.jpg'
-import chandiYagam from '../assets/chandi-yagam.jpg'
-import rudraYagam from '../assets/rudra-yagam.jpg'
+import type { ImageMetadata } from 'astro';
 
-export const site = {
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/*.jpg', { eager: true });
+const photo = (name: string) => photos[`../assets/${name}.jpg`].default;
+
+export const business = {
   name: 'Sri Bhramari Veda Puja Services',
-  tagline: 'by Srivalli Astrology',
-  strapline: 'Traditional Vedic Rituals • Experienced Purohits • Trusted Service',
+  by: 'by Srivalli Astrology',
   phone: '9988678989',
-  phoneIntl: '+919988678989',
-  whatsapp: '919988678989',
+  tel: 'tel:+919988678989',
   youtube: 'https://youtube.com/@srivalliastrology',
-  youtubeHandle: '@srivalliastrology',
-  coverage: 'All over India',
-  founder: 'Sri Vigneswara Sharma',
+  logo: photo('logo'),
+  founderPhoto: photo('about'),
+};
+
+export const whatsapp = (service = 'a puja service') =>
+  `https://wa.me/919988678989?text=${encodeURIComponent(
+    `Namaste, I would like to book ${service}. Please share the details.`,
+  )}`;
+
+export const nav = [
+  { label: 'Pujas', href: '/pujas/' },
+  { label: 'Yagams', href: '/yagams/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Contact', href: '/book/#contact' },
+];
+
+export interface Ceremony {
+  slug: string;
+  name: string;
+  price: string;
+  text: string;
+  photo: ImageMetadata;
 }
 
-export const telLink = `tel:${site.phoneIntl}`
+const c = (slug: string, name: string, price: string, text: string): Ceremony => ({
+  slug, name, price, text, photo: photo(slug),
+});
 
-export function whatsappLink(service?: string) {
-  const text = service
-    ? `Namaste, I would like to book ${service}. Please share the details.`
-    : 'Namaste, I would like to book a puja service. Please share the details.'
-  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`
-}
+export const pujas: Ceremony[] = [
+  c('ganapathi-puja', 'Ganapathi Puja', 'From ₹2,000', 'Invoke Lord Ganesha to remove obstacles before any new beginning or auspicious event.'),
+  c('house-ceremony', 'House Ceremony', 'From ₹15,000', 'Bless your new home with Gruhapravesham, Vastu puja and homam for peace and prosperity.'),
+  c('marriage', 'Vivaham / Marriage Rituals', 'From ₹11,500', 'Complete Vedic wedding ceremonies performed with every traditional step and mantra.'),
+  c('satyanarayana-vratam', 'Satyanarayana Vratam', 'From ₹5,500', 'The sacred vratam and katha for prosperity, harmony and fulfilment of family wishes.'),
+  c('namakaranam', 'Namakaranam', 'From ₹3,000', 'A joyous naming ceremony for your little one, with blessings for a bright and healthy life.'),
+  c('office-opening', 'Office Opening', 'From ₹11,000', 'Start your business or new office on an auspicious muhurtham with Ganapathi and Lakshmi puja.'),
+  c('narayana-bali', 'Narayana Bali', 'From ₹21,000', 'A sacred ritual performed for the peace and liberation of departed souls of the family.'),
+  c('pitru-shanti', 'Pitru Shanti', 'From ₹15,000', 'Seek the blessings of your ancestors and relieve Pitru dosha through proper shanti karmas.'),
+  c('sarpa-dosha', 'Sarpa Dosha Nivarana', 'From ₹21,000', 'Remedial puja to pacify Sarpa and Naga doshas indicated in the horoscope.'),
+  c('kuja-dosha', 'Kuja Dosha Nivarana', 'From ₹20,000', 'Shanti puja and homam to reduce the effects of Kuja dosha, especially for marriage matters.'),
+];
 
-export function formatINR(amount: number) {
-  return new Intl.NumberFormat('en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    maximumFractionDigits: 0,
-  }).format(amount)
-}
+export const yagams: Ceremony[] = [
+  c('navagraha-shanti', 'All Navagraha Shanti', 'Price on request', 'Shanti for all nine planets to balance their influences and bring stability in life.'),
+  c('sudarshana-yagam', 'Sudarshana Yagam', 'Price on request', 'Invoke Sri Sudarshana for protection from negativity, obstacles and unseen troubles.'),
+  c('chandi-yagam', 'Chandi Yagam', 'Price on request', 'A powerful homam to Goddess Chandi for strength, courage and victory over difficulties.'),
+  c('rudra-yagam', 'Rudra Yagam', 'Price on request', 'Rudra abhishekam and homam to Lord Shiva for health, peace and spiritual upliftment.'),
+];
 
-export type Puja = {
-  name: string
-  subtitle: string
-  description: string
-  price: number
-  image: string
-}
-
-export const pujas: Puja[] = [
-  {
-    name: 'Ganapathi Puja',
-    subtitle: 'Vighna Nivarana',
-    description: 'Invoke Lord Ganesha to remove obstacles before any new beginning or auspicious event.',
-    price: 2000,
-    image: ganapathi,
-  },
-  {
-    name: 'Satyanarayana Vratam',
-    subtitle: 'Sri Satyanarayana Swamy',
-    description: 'The sacred vratam and katha for prosperity, harmony and fulfilment of family wishes.',
-    price: 5500,
-    image: satyanarayana,
-  },
-  {
-    name: 'Vivaham / Marriage Rituals',
-    subtitle: 'Kalyanam',
-    description: 'Complete Vedic wedding ceremonies performed with every traditional step and mantra.',
-    price: 11500,
-    image: marriage,
-  },
-  {
-    name: 'House Ceremony',
-    subtitle: 'Gruhapravesham & Vastu',
-    description: 'Bless your new home with Gruhapravesham, Vastu puja and homam for peace and prosperity.',
-    price: 15000,
-    image: houseCeremony,
-  },
-  {
-    name: 'Office Opening',
-    subtitle: 'Vyapara Prarambham',
-    description: 'Start your business or new office on an auspicious muhurtham with Ganapathi and Lakshmi puja.',
-    price: 11000,
-    image: officeOpening,
-  },
-  {
-    name: 'Namakaranam',
-    subtitle: 'Naming Ceremony',
-    description: 'A joyous naming ceremony for your little one, with blessings for a bright and healthy life.',
-    price: 3000,
-    image: namakaranam,
-  },
-  {
-    name: 'Narayana Bali',
-    subtitle: 'Pitru Moksha',
-    description: 'A sacred ritual performed for the peace and liberation of departed souls of the family.',
-    price: 21000,
-    image: narayanaBali,
-  },
-  {
-    name: 'Pitru Shanti',
-    subtitle: 'Ancestral Blessings',
-    description: 'Seek the blessings of your ancestors and relieve Pitru dosha through proper shanti karmas.',
-    price: 15000,
-    image: pitruShanti,
-  },
-  {
-    name: 'Sarpa Dosha Nivarana',
-    subtitle: 'Naga Dosha Shanti',
-    description: 'Remedial puja to pacify Sarpa and Naga doshas indicated in the horoscope.',
-    price: 21000,
-    image: sarpaDosha,
-  },
-  {
-    name: 'Kuja Dosha Nivarana',
-    subtitle: 'Mangal Dosha Shanti',
-    description: 'Shanti puja and homam to reduce the effects of Kuja dosha, especially for marriage matters.',
-    price: 20000,
-    image: kujaDosha,
-  },
-]
-
-export type Yagam = {
-  name: string
-  description: string
-  icon: 'sun' | 'disc' | 'flame' | 'moon'
-  image?: string
-}
-
-export const yagams: Yagam[] = [
-  {
-    name: 'All Navagraha Shanti',
-    description: 'Shanti for all nine planets to balance their influences and bring stability in life.',
-    icon: 'sun',
-    image: navagrahaShanti,
-  },
-  {
-    name: 'Sudarshana Yagam',
-    description: 'Invoke Sri Sudarshana for protection from negativity, obstacles and unseen troubles.',
-    icon: 'disc',
-    image: sudarshanaYagam,
-  },
-  {
-    name: 'Chandi Yagam',
-    description: 'A powerful homam to Goddess Chandi for strength, courage and victory over difficulties.',
-    icon: 'flame',
-    image: chandiYagam,
-  },
-  {
-    name: 'Rudra Yagam',
-    description: 'Rudra abhishekam and homam to Lord Shiva for health, peace and spiritual upliftment.',
-    icon: 'moon',
-    image: rudraYagam,
-  },
-]
-
-export type Service = {
-  name: string
-  icon:
-    | 'home'
-    | 'om'
-    | 'hands'
-    | 'flame'
-    | 'rings'
-    | 'graduation'
-    | 'baby'
-    | 'candle'
-    | 'flower'
-    | 'stars'
-}
-
-export const services: Service[] = [
-  { name: 'Gruhapravesham & Vastu Pujas', icon: 'home' },
-  { name: 'Ganapathi Puja & Homam', icon: 'om' },
-  { name: 'Satyanarayana Swamy Vratam', icon: 'hands' },
-  { name: 'Havan & Homam', icon: 'flame' },
-  { name: 'Marriage & Wedding Rituals', icon: 'rings' },
-  { name: 'Upanayanam', icon: 'graduation' },
-  { name: 'Namakaranam & other family ceremonies', icon: 'baby' },
-  { name: 'Pitru Karyas & Shraddha rituals', icon: 'candle' },
-  { name: 'Special festival and devotional pujas', icon: 'flower' },
-  { name: 'Astrology and Muhurtham consultations', icon: 'stars' },
-]
-
-export const navLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Pujas', href: '#pujas' },
-  { label: 'Yagams', href: '#yagams' },
-  { label: 'Services', href: '#services' },
-  { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-]
+export const services = [
+  'Gruhapravesham & Vastu Pujas',
+  'Ganapathi Puja & Homam',
+  'Satyanarayana Swamy Vratam',
+  'Havan & Homam',
+  'Marriage & Wedding Rituals',
+  'Upanayanam',
+  'Namakaranam & other family ceremonies',
+  'Pitru Karyas & Shraddha rituals',
+  'Special festival and devotional pujas',
+  'Astrology and Muhurtham consultations',
+];

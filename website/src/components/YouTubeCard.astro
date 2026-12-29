@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { business } from '../data/site';
+import Arrow from './Arrow.astro';
+---
+<section class="youtube">
+  <div>
+    <Image src={business.logo} alt="" width={130} height={130} />
+    <div>
+      <p class="eyebrow">Srivalli Astrology &nbsp;/&nbsp; @srivalliastrology</p>
+      <h2>Learn about pujas, doshas and muhurthams</h2>
+      <p>Watch videos on Vedic rituals, astrology insights and devotional practices.</p>
+    </div>
+    <a class="btn btn-line" href={business.youtube} target="_blank" rel="noopener">Watch on YouTube <Arrow /></a>
+  </div>
+</section>
+<style>
+  .youtube { padding-block: 15px; }
+  .youtube > div { display: flex; align-items: center; gap: 22px; padding: 20px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+  .youtube img { flex: none; width: 65px; height: 65px; border-radius: 50%; }
+  .youtube > div > div { display: grid; flex: 1; gap: 4px; }
+  .youtube h2 { font-size: 30px; line-height: 31px; }
+  .youtube p:last-child { font-size: 14px; line-height: 21px; }
+  .youtube .btn { flex: none; }
+  @media (max-width: 860px) { .youtube > div { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 700px) { .youtube .btn { width: 100%; } }
+</style>

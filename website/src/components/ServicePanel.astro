@@ -1,0 +1,26 @@
+---
+import { business, whatsapp } from '../data/site';
+import Arrow from './Arrow.astro';
+interface Props { id: string; eyebrow: string; title: string; enquiry: string }
+const { id, eyebrow, title, enquiry } = Astro.props;
+---
+<div class="panel" id={id}>
+  <div>
+    <p class="eyebrow">{eyebrow}</p>
+    <h2>{title}</h2>
+    <p class="text"><slot /></p>
+  </div>
+  <a class="btn btn-dark" href={whatsapp(enquiry)} target="_blank" rel="noopener">Enquire on WhatsApp <Arrow /></a>
+  <a class="btn btn-line" href={business.tel} aria-label={`Call us about ${enquiry}`}>Call us</a>
+</div>
+<style>
+  .panel { display: flex; align-items: center; gap: 24px; padding: 21px 22px; background: #fffdf8; border: 1px solid var(--line); border-radius: 4px; scroll-margin-top: 16px; }
+  .panel > div { display: grid; flex: 1; gap: 5px; }
+  h2 { font-size: 27px; line-height: 28px; }
+  .text { font-size: 14px; line-height: 21px; }
+  .btn { flex: none; }
+  @media (max-width: 860px) {
+    .panel { flex-direction: column; align-items: stretch; gap: 12px; }
+    .panel > div { margin-bottom: 4px; }
+  }
+</style>

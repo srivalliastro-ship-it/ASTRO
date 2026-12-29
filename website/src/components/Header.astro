@@ -1,0 +1,60 @@
+---
+import { Image } from 'astro:assets';
+import { business, nav } from '../data/site';
+import Arrow from './Arrow.astro';
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+---
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="/" aria-label={`${business.name}, home`}>
+      <Image src={business.logo} alt="" width={84} height={84} loading="eager" />
+      <span><b>{business.name}</b><small>{business.by}</small></span>
+    </a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>)}
+    </nav>
+    <a class="btn btn-dark book" href="/book/">Book a puja <Arrow /></a>
+  </div>
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('.menu-button')!;
+  const bar = document.querySelector('.bar')!;
+  const setOpen = (open: boolean) => {
+    bar.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', String(open));
+    button.textContent = open ? 'Close' : 'Menu';
+  };
+  button.addEventListener('click', () => setOpen(!bar.classList.contains('open')));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && bar.classList.contains('open')) { setOpen(false); button.focus(); }
+  });
+  document.querySelectorAll('#site-nav a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+</script>
+<style>
+  .site-header { padding: 20px var(--gutter-nav); }
+  .bar { display: flex; align-items: center; gap: 24px; min-height: 70px; padding: 12px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 4px 18px rgb(46 28 20 / .06); }
+  .brand { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  .brand img { width: 42px; height: 42px; border-radius: 50%; }
+  .brand b { display: block; font: 400 23px/27px var(--serif); color: var(--ink); }
+  .brand small { display: block; font-size: 11px; line-height: 13px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  nav { display: flex; gap: 28px; font-size: 14px; }
+  nav a { padding: 8px 0; border-bottom: 1px solid transparent; }
+  nav a:hover, nav a[aria-current] { border-color: var(--brown); }
+  .menu-button { display: none; }
+  @media (max-width: 1000px) {
+    .site-header { padding-block: 12px; }
+    .bar { flex-wrap: wrap; gap: 12px; padding: 10px 14px; }
+    .menu-button { display: block; min-height: 44px; padding: 0 14px; background: none; border: 1px solid var(--line); border-radius: 2px; font: 600 14px var(--sans); color: var(--brown); cursor: pointer; }
+    nav { display: none; order: 3; flex-basis: 100%; flex-direction: column; gap: 0; }
+    .open nav { display: flex; }
+    nav a { padding: 13px 2px; font-size: 16px; border: 0; border-top: 1px solid var(--line); }
+    nav a[aria-current] { font-weight: 600; }
+    .book { display: none; }
+  }
+  @media (max-width: 480px) {
+    .brand { flex: 1; gap: 10px; }
+    .brand b { font-size: 19px; line-height: 20px; }
+    .brand small { font-size: 11px; letter-spacing: .08em; margin-top: 2px; }
+  }
+</style>

@@ -1,32 +1,9 @@
-# React + TypeScript + Vite
+# Sri Bhramari Veda Puja Services
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Website built with [Astro](https://astro.build). Vercel publishes it from the `website` folder.
 
-Currently, two official plugins are available:
+- `src/data/site.ts`: pujas, prices, yagams, services, phone and links
+- `src/pages`: one file per page
+- `src/components`, `src/layouts`, `src/styles`: shared parts
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Run it locally with `npm install`, then `npm run dev`. Build it with `npm run build`.
