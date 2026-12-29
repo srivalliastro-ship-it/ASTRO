@@ -1,0 +1,115 @@
+---
+import { business, pujas, yagams } from '../data/site';
+import Arrow from './Arrow.astro';
+const times = [
+  'Early morning (5 AM – 8 AM)',
+  'Morning (8 AM – 11 AM)',
+  'Afternoon (11 AM – 2 PM)',
+  'Evening (4 PM – 7 PM)',
+  'As per muhurtham (please suggest)',
+];
+const languages = ['Telugu', 'Hindi', 'Tamil', 'Kannada', 'Marathi', 'Sanskrit only'];
+---
+<form id="booking" data-whatsapp="https://wa.me/919988678989">
+  <h2 class="eyebrow">Booking request</h2>
+  <label class="wide">
+    <span>Puja *</span>
+    <select name="puja" required>
+      <option value="">Choose a puja, homam or yagam</option>
+      <optgroup label="Pujas">{pujas.map((p) => <option value={p.name} data-slug={p.slug}>{p.name}</option>)}</optgroup>
+      <optgroup label="Homams & yagams">{yagams.map((p) => <option value={p.name} data-slug={p.slug}>{p.name}</option>)}</optgroup>
+      <option value="Other / Not sure yet">Other / Not sure yet</option>
+    </select>
+  </label>
+  <label>
+    <span>Date *</span>
+    <input type="date" name="date" required />
+  </label>
+  <label>
+    <span>Time *</span>
+    <select name="time" required>
+      <option value="">Select a time</option>
+      {times.map((t) => <option>{t}</option>)}
+    </select>
+  </label>
+  <label>
+    <span>City *</span>
+    <input type="text" name="city" required maxlength="80" placeholder="e.g. Hyderabad" autocomplete="address-level2" />
+  </label>
+  <label>
+    <span>Priest language</span>
+    <select name="language">
+      <option value="Any language">Any language</option>
+      {languages.map((l) => <option>{l}</option>)}
+    </select>
+  </label>
+  <button class="btn btn-dark wide" type="submit">Book on WhatsApp <Arrow /></button>
+  <p class="wide sent" role="status"></p>
+  <a class="wide call" href={business.tel}>Or call {business.phone}</a>
+  <p class="wide note">This sends a request. The team confirms availability and final arrangements.</p>
+  <noscript><p class="note">The form needs JavaScript. Please call or WhatsApp us on {business.phone}.</p></noscript>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#booking')!;
+  const field = <T extends HTMLElement>(name: string) => form.elements.namedItem(name) as unknown as T;
+  const puja = field<HTMLSelectElement>('puja');
+  const date = field<HTMLInputElement>('date');
+  const city = field<HTMLInputElement>('city');
+
+  // "Book" links on the puja cards arrive as /book/?puja=<slug>.
+  const slug = new URLSearchParams(location.search).get('puja');
+  const match = [...puja.options].find((o) => slug && o.dataset.slug === slug);
+  if (match) puja.value = match.value;
+
+  const today = new Date();
+  date.min = [today.getFullYear(), today.getMonth() + 1, today.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+
+  city.addEventListener('input', () => city.setCustomValidity(''));
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!city.value.trim()) {
+      city.setCustomValidity('Please enter your city.');
+      city.reportValidity();
+      return;
+    }
+    const [y, m, d] = date.value.split('-').map(Number);
+    const day = new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const message = [
+      'Namaste, I would like to book a puja.',
+      '',
+      `Puja: ${puja.value}`,
+      `Date: ${day}`,
+      `Time: ${field<HTMLSelectElement>('time').value}`,
+      `City: ${city.value.trim()}`,
+      `Priest language: ${field<HTMLSelectElement>('language').value}`,
+      '',
+      'Please confirm availability and share the details.',
+    ].join('\n');
+    const url = `${form.dataset.whatsapp}?text=${encodeURIComponent(message)}`;
+    window.open(url, '_blank', 'noopener');
+
+    const link = Object.assign(document.createElement('a'), { href: url, target: '_blank', rel: 'noopener', textContent: 'open it here' });
+    form.querySelector('.sent')!.replaceChildren('Press send in WhatsApp to finish your request. If WhatsApp didn’t open, ', link, '.');
+  });
+</script>
+<style>
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 12px; padding: 23px 22px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; }
+  h2, .wide, noscript { grid-column: 1 / -1; }
+  h2 { font-family: var(--sans); }
+  label { display: grid; gap: 6px; min-width: 0; }
+  label span { font-size: 13px; line-height: 19px; font-weight: 600; }
+  input, select { width: 100%; min-width: 0; height: 44px; padding: 10px 12px; font: 400 14px/22px var(--sans); color: var(--ink); background-color: var(--cream); border: 1px solid #94877a; border-radius: 2px; }
+  select { appearance: none; padding-right: 34px; text-overflow: ellipsis; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23633f31' stroke-width='1.4'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+  input[type='date'] { appearance: none; display: block; text-align: left; }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  button { font-family: var(--sans); cursor: pointer; }
+  .sent { font-size: 14px; line-height: 21px; color: var(--ink); }
+  .sent:empty { display: none; }
+  .sent :global(a) { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .call { justify-self: start; font-size: 13px; line-height: 19px; font-weight: 600; color: var(--brown-mid); }
+  .call:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .note { font-size: 12px; line-height: 18px; }
+  @media (max-width: 1000px) { input, select { height: 48px; font-size: 16px; } .call { padding-block: 13px; font-size: 15px; } }
+  @media (max-width: 480px) { form { grid-template-columns: 1fr; padding: 20px 16px; } }
+</style>

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CeremonyCard from '../components/CeremonyCard.astro';
+import CeremonyRow from '../components/CeremonyRow.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Arrow from '../components/Arrow.astro';
+import { pujas } from '../data/site';
+---
+<Base
+  title="Puja Services & Prices | Sri Bhramari Veda Puja Services"
+  description="Ganapathi puja, Gruhapravesham, marriage, Satyanarayana vratam, Namakaranam and dosha nivarana pujas with starting prices, from ₹2,000. All over India."
+>
+  <section class="catalog">
+    <PageIntro eyebrow="Puja services" title="Ceremonies for every occasion">
+      Explore our most requested pujas and confirm the muhurtham, samagri and final arrangements with our team.
+    </PageIntro>
+    <div class="cards">{pujas.slice(0, 3).map((item) => <CeremonyCard item={item} heading="h2" eager />)}</div>
+    <div class="rows">
+      {pujas.slice(3).map((item) => <CeremonyRow item={item} />)}
+      <a class="next" href="/yagams/">
+        <span class="eyebrow">Homams &amp; Graha Shanti</span>
+        <span class="next-title">Looking for a yagam? <Arrow /></span>
+        <span class="next-text">See Navagraha Shanti, Sudarshana, Chandi and Rudra.</span>
+      </a>
+    </div>
+    <p class="note">Starting prices may vary with location, number of purohits and puja requirements.</p>
+  </section>
+  <ContactBanner />
+</Base>
+<style>
+  .catalog { padding-block: 66px; background: var(--paper); }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin-top: 22px; }
+  .next { display: grid; align-content: center; gap: 7px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+  .next:hover { background: var(--cream); }
+  .next-title { font: 400 25px/27px var(--serif); }
+  .next-title :global(.arrow) { width: .42em; height: .42em; stroke-width: 1; }
+  .next-text { font-size: 13px; line-height: 18px; color: var(--muted); }
+  .note { margin-top: 22px; font-size: 13px; line-height: 18px; }
+  @media (max-width: 860px) {
+    .cards, .rows { grid-template-columns: minmax(0, 1fr); }
+    .next { padding-inline: 0; }
+  }
+  @media (max-width: 700px) { .catalog { padding-block: 40px; } .next-text { font-size: 15px; line-height: 22px; } }
+</style>

@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import YouTubeCard from '../components/YouTubeCard.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import Arrow from '../components/Arrow.astro';
+import { business } from '../data/site';
+---
+<Base
+  title="About Sri Vigneswara Sharma | Sri Bhramari Veda Puja Services"
+  description="Led by Sri Vigneswara Sharma, our experienced purohits perform traditional Vedic pujas for families and businesses anywhere in India."
+>
+  <section class="about">
+    <figure>
+      <Image src={business.founderPhoto} alt="Sri Vigneswara Sharma, founder and purohit" widths={[500, 1000, 1400]} sizes="(max-width: 860px) 92vw, 495px" loading="eager" />
+      <figcaption class="eyebrow">Sri Vigneswara Sharma &nbsp;/&nbsp; Founder &amp; Purohit</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">About Sri Bhramari</p>
+      <h1>Preserving Vedic tradition</h1>
+      <p>Led by Sri Vigneswara Sharma, our experienced purohits perform traditional Vedic pujas and spiritual services according to established customs, with proper procedures, mantras and devotional practices.</p>
+      <p>We help families and businesses arrange ceremonies anywhere in India while keeping their spiritual and cultural significance intact.</p>
+      <p class="guidance">Astrology and muhurtham guidance are available for every occasion.</p>
+      <p class="actions">
+        <a class="btn btn-dark" href="/book/">Book a puja <Arrow /></a>
+        <a class="btn btn-line" href="/services/">See our services <Arrow /></a>
+      </p>
+    </div>
+  </section>
+  <YouTubeCard />
+  <ContactBanner />
+</Base>
+<style>
+  .about { display: grid; grid-template-columns: 495fr 681fr; align-items: center; gap: 64px; margin-bottom: 22px; padding-block: 54px; background: #fdfbf6; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 4px; }
+  figcaption { margin-top: 7px; }
+  .about > div { display: grid; gap: 13px; }
+  h1 { font-size: clamp(40px, 3.6vw, 51px); line-height: 1.04; }
+  .guidance { font-size: 14px; line-height: 21px; font-weight: 600; color: var(--brown-mid); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
+  @media (max-width: 860px) { .about { grid-template-columns: 1fr; gap: 28px; padding-block: 32px 40px; } }
+  @media (max-width: 480px) { .actions .btn { width: 100%; } }
+</style>

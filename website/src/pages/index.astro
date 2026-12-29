@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import CeremonyCard from '../components/CeremonyCard.astro';
+import YouTubeCard from '../components/YouTubeCard.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+import { business, pujas } from '../data/site';
+
+const paths = [
+  { title: 'Pujas at your home', text: 'Ganapathi puja, vratams and family ceremonies.', href: '/pujas/' },
+  { title: 'Homams & yagams', text: 'Navagraha Shanti, Sudarshana, Chandi and Rudra.', href: '/yagams/' },
+  { title: 'Astrology & muhurtham', text: 'Consultation for an auspicious date and time.', href: '/services/#astrology' },
+];
+---
+<Base
+  title="Sri Bhramari Veda Puja Services | Pujas, Homams & Purohits"
+  description="Traditional pujas, homams and family ceremonies, guided by experienced purohits at your home or venue, all over India. Call or WhatsApp 9988678989."
+>
+  <script is:inline slot="head">
+    // Links shared from the old one-page site (/#pujas etc.) go to the matching new page.
+    (function () {
+      var to = { '#pujas': '/pujas/', '#yagams': '/yagams/', '#services': '/services/', '#about': '/about/', '#book': '/book/', '#contact': '/book/#contact' }[location.hash];
+      if (to) location.replace(to);
+    })();
+  </script>
+
+  <div class="hero">
+    <Image class="hero-photo" src={pujas[0].photo} alt="" widths={[640, 1024, 1536]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="hero-text">
+      <p class="hero-eyebrow">Traditional Vedic rituals &nbsp;/&nbsp; All over India</p>
+      <h1>Sacred rituals for <br />life’s most meaningful <br />moments.</h1>
+      <p class="lead">Traditional pujas, homams and family ceremonies, guided by experienced purohits at your home or venue.</p>
+      <p class="actions">
+        <a class="btn btn-cream" href="/book/">Plan your ceremony <Arrow /></a>
+        <a class="btn btn-ghost" href="#rituals">Explore the rituals <Arrow down /></a>
+      </p>
+    </div>
+    <a class="caption" href="/book/?puja=ganapathi-puja">Ganapathi puja &nbsp;/&nbsp; From ₹2,000</a>
+  </div>
+
+  <section class="paths" aria-label="Our services">
+    {paths.map((p) => (
+      <a href={p.href}>
+        <h2>{p.title} <Arrow /></h2>
+        <p>{p.text}</p>
+      </a>
+    ))}
+  </section>
+
+  <section class="featured" id="rituals">
+    <p class="eyebrow">Puja services</p>
+    <h2>Ceremonies for every occasion</h2>
+    <p class="intro">Explore our most requested pujas and confirm the muhurtham, samagri and final arrangements with our team.</p>
+    <div class="cards">{pujas.slice(0, 3).map((item) => <CeremonyCard item={item} />)}</div>
+    <div class="more">
+      <p>Starting prices may vary with location, number of purohits and puja requirements.</p>
+      <a class="btn btn-line" href="/pujas/">See all {pujas.length} pujas <Arrow /></a>
+    </div>
+  </section>
+
+  <section class="about">
+    <figure>
+      <Image src={business.founderPhoto} alt="Sri Vigneswara Sharma, founder and purohit" widths={[500, 1000]} sizes="(max-width: 860px) 92vw, 495px" />
+      <figcaption class="eyebrow">Sri Vigneswara Sharma &nbsp;/&nbsp; Founder &amp; Purohit</figcaption>
+    </figure>
+    <div>
+      <p class="eyebrow">About Sri Bhramari</p>
+      <h2>Preserving Vedic tradition</h2>
+      <p>Led by Sri Vigneswara Sharma, our experienced purohits perform traditional Vedic pujas and spiritual services according to established customs, with proper procedures, mantras and devotional practices.</p>
+      <a class="btn btn-line" href="/about/">Read our story <Arrow /></a>
+    </div>
+  </section>
+
+  <YouTubeCard />
+
+  <ContactBanner />
+</Base>
+
+<style>
+  .hero { position: relative; display: flex; align-items: center; min-height: 660px; margin-inline: calc(var(--edge) + clamp(12px, 2.5vw, 36px)); padding: 72px clamp(24px, 5vw, 72px); overflow: hidden; background: #2a1912; border-radius: 4px; }
+  .hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.81); }
+  .hero::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, #1d1511 0%, rgb(34 19 6 / 0) 100%); }
+  .hero-text { position: relative; z-index: 2; display: grid; gap: 21px; max-width: 730px; }
+  .hero-eyebrow { font-size: 11px; line-height: 16px; letter-spacing: .15em; text-transform: uppercase; color: #f1d4a3; }
+  h1 { font-size: clamp(44px, 5.77vw, 83px); line-height: .92; letter-spacing: -.025em; color: #fffaf3; }
+  .lead { max-width: 570px; font-size: 17px; line-height: 26px; color: #faefe2; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px 16px; }
+  .caption { position: absolute; z-index: 2; right: 36px; bottom: 32px; padding: 10px 14px; background: #2d201a; border-radius: 2px; color: #fff2db; font-size: 11px; line-height: 13px; letter-spacing: .12em; text-transform: uppercase; }
+
+  .paths { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-block: 55px; }
+  .paths a { display: grid; align-content: start; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); transition: border-color .15s; }
+  .paths a:hover { border-color: var(--brown); }
+  .paths h2 { font-size: 31px; line-height: 36px; }
+  .paths :global(.arrow) { width: .42em; height: .42em; margin-left: .15em; vertical-align: .08em; stroke-width: 1; }
+  .paths p { font-size: 14px; line-height: 21px; }
+
+  .featured { padding-block: 66px; background: var(--paper); scroll-margin-top: 12px; }
+  .featured > h2, .featured > .intro { margin-top: 10px; }
+  .intro { max-width: 760px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 22px; }
+  .more { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
+  .more p { font-size: 13px; line-height: 18px; }
+
+  .about { display: grid; grid-template-columns: 495fr 681fr; align-items: center; gap: 64px; padding-block: 54px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 4px; }
+  figcaption { margin-top: 7px; }
+  .about > div { display: grid; justify-items: start; gap: 13px; }
+  .about h2 { font-size: clamp(38px, 3.6vw, 51px); }
+  .about .btn { margin-top: 6px; }
+
+  @media (max-width: 1000px) {
+    .hero::before { background: linear-gradient(90deg, rgb(29 21 17 / .95) 0%, rgb(29 21 17 / .72) 55%, rgb(34 19 6 / .1) 100%); }
+  }
+  @media (max-width: 860px) {
+    .paths, .cards, .about { grid-template-columns: 1fr; }
+    .about { gap: 28px; }
+  }
+  @media (max-width: 700px) {
+    .hero { align-items: flex-end; min-height: 620px; padding: 200px 22px 28px; }
+    .hero-photo { height: 62%; object-position: 60% 50%; }
+    .hero::before { background: linear-gradient(180deg, rgb(42 25 18 / 0) 0%, rgb(42 25 18 / .72) 38%, #2a1912 60%); }
+    h1 { line-height: .97; }
+    h1 br { display: none; }
+    .actions .btn { width: 100%; }
+    .actions { width: 100%; }
+    .caption { display: none; }
+    .paths { padding-block: 40px; }
+    .featured { padding-block: 48px; }
+    .more .btn { width: 100%; }
+  }
+</style>

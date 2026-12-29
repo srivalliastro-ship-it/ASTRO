@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import BookingForm from '../components/BookingForm.astro';
+import YouTubeCard from '../components/YouTubeCard.astro';
+import ContactBanner from '../components/ContactBanner.astro';
+const steps = [
+  { title: 'Choose your puja', text: 'Pick the puja, homam or ceremony you would like to perform.' },
+  { title: 'Select date & location', text: 'Share your preferred date, muhurtham and venue anywhere in India.' },
+  { title: 'Call or WhatsApp us', text: 'Our team confirms your request and helps coordinate the purohit, samagri and timings.' },
+];
+---
+<Base
+  title="Book a Puja | Sri Bhramari Veda Puja Services"
+  description="Choose your puja, date, time and city, and send your request on WhatsApp. Or call 9988678989. Experienced purohits all over India."
+>
+  <section class="booking">
+    <header>
+      <p class="eyebrow">Plan your ceremony</p>
+      <h1>Book a puja</h1>
+      <p>Choose your puja, preferred date and time. We’ll confirm the purohit, muhurtham and arrangements on WhatsApp.</p>
+    </header>
+    <div class="form"><BookingForm /></div>
+    <ol>
+      {steps.map((s, i) => (
+        <li>
+          <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div><h2>{s.title}</h2><p>{s.text}</p></div>
+        </li>
+      ))}
+    </ol>
+  </section>
+  <YouTubeCard />
+  <div id="contact"><ContactBanner /></div>
+</Base>
+<style>
+  .booking { display: grid; grid-template: 'intro form' auto 'steps form' 1fr / 488fr 700fr; gap: 14px 52px; margin-bottom: 22px; padding-block: 56px; background: #f2ece2; }
+  header { grid-area: intro; display: grid; align-content: start; gap: 11px; }
+  h1 { font-size: clamp(42px, 4vw, 56px); line-height: 1.04; }
+  .form { grid-area: form; min-width: 0; }
+  ol { grid-area: steps; display: grid; align-content: start; gap: 14px; margin: 0; padding: 0; list-style: none; }
+  li { display: flex; align-items: flex-start; gap: 12px; padding-block: 2px; }
+  .number { flex: none; width: 34px; padding: 4px 0; text-align: center; font-size: 11px; line-height: 16px; font-weight: 600; color: var(--brown-mid); background: #e8ded0; border-radius: 12px; }
+  h2 { font: 600 15px/22px var(--sans); }
+  li p { margin-top: 2px; font-size: 13px; line-height: 19px; }
+  @media (max-width: 860px) {
+    .booking { grid-template: 'intro' 'form' 'steps' / minmax(0, 1fr); gap: 24px; padding-block: 36px 40px; }
+    li p { font-size: 15px; line-height: 22px; }
+  }
+</style>
